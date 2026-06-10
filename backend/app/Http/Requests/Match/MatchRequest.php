@@ -15,7 +15,7 @@ class MatchRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'equipe_domicile'  => ['required', Rule::in(['manchester_united', 'manchester_city'])],
+            'equipe_domicile'  => ['required', Rule::in(['Manchester United', 'Manchester City'])],
             'equipe_exterieure'=> ['required', 'string', 'max:100'],
             'joue_a'           => ['required', 'date', 'after:now'],
             'stade'            => ['required', 'string', 'max:150'],

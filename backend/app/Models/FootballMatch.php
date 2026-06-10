@@ -46,11 +46,7 @@ class FootballMatch extends Model
 
     public function getEquipeDomicileLabelAttribute(): string
     {
-        return match ($this->equipe_domicile) {
-            'manchester_united' => 'Manchester United',
-            'manchester_city'   => 'Manchester City',
-            default             => $this->equipe_domicile,
-        };
+        return $this->equipe_domicile;
     }
 
     public function placesDisponiblesParZone(): array

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AdminDashboardController;
 use App\Http\Controllers\Api\AdminMatchController;
+use App\Http\Controllers\Api\AdminReservationsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MatchController;
 use App\Http\Controllers\Api\TicketController;
@@ -46,6 +47,7 @@ Route::middleware(['auth:sanctum', IsAdmin::class])
     ->prefix('admin')
     ->group(function () {
         Route::get('dashboard', [AdminDashboardController::class, 'index']);
+        Route::get('reservations', [AdminReservationsController::class, 'index']); // ajouter
         Route::apiResource('matchs', AdminMatchController::class)
             ->parameters(['matchs' => 'footballMatch']);
     });

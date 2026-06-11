@@ -68,7 +68,6 @@ export default function MesTicketsPage() {
   );
 
   const ticketsAffiches = onglet === "a_venir" ? ticketsAVenir : ticketsPasses;
-
   const totalDepense = ticketsAVenir.reduce((acc, t) => acc + t.total_prix, 0);
 
   return (

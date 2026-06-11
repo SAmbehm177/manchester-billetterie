@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
+import { useCartStore } from "@/store/cartStore";
 import { useEffect, useState } from "react";
 import api from "@/lib/axios";
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
+  const { items } = useCartStore();
   const router = useRouter();
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -15,6 +17,10 @@ export default function Navbar() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const nombreArticles = mounted
+    ? items.reduce((acc, i) => acc + i.quantite, 0)
+    : 0;
 
   const handleLogout = async () => {
     try {
@@ -35,7 +41,6 @@ export default function Navbar() {
     borderBottom: isActive(href) ? "2px solid var(--accent)" : "2px solid transparent",
     paddingBottom: "2px",
   });
-
 
   return (
     <nav
@@ -95,6 +100,18 @@ export default function Navbar() {
             >
               MES TICKETS
             </Link>
+            <Link
+              href="/panier"
+              style={{ backgroundColor: "var(--accent)" }}
+              className="px-4 py-1.5 text-xs tracking-widest rounded text-white hover:opacity-90 transition-opacity flex items-center gap-2"
+            >
+              PANIER
+              {nombreArticles > 0 && (
+                <span className="bg-white text-black rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-black">
+                  {nombreArticles}
+                </span>
+              )}
+            </Link>
             <button
               onClick={handleLogout}
               style={{ border: "0.5px solid var(--border)", color: "var(--text-primary)" }}
@@ -115,9 +132,14 @@ export default function Navbar() {
             <Link
               href="/panier"
               style={{ backgroundColor: "var(--accent)" }}
-              className="px-4 py-1.5 text-xs tracking-widest rounded text-white hover:opacity-90 transition-opacity"
+              className="px-4 py-1.5 text-xs tracking-widest rounded text-white hover:opacity-90 transition-opacity flex items-center gap-2"
             >
               PANIER
+              {nombreArticles > 0 && (
+                <span className="bg-white text-black rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-black">
+                  {nombreArticles}
+                </span>
+              )}
             </Link>
           </>
         )}

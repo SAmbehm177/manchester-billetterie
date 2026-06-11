@@ -16,7 +16,6 @@ export default function ConnexionPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErreur("");
     setChargement(true);
 
     try {
@@ -79,7 +78,10 @@ export default function ConnexionPage() {
                 type="email"
                 placeholder="nom@exemple.com"
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                onChange={(e) => {
+                  setErreur("");
+                  setForm({ ...form, email: e.target.value });
+                }}
                 required
                 style={{
                   backgroundColor: "var(--bg-secondary)",
@@ -101,7 +103,10 @@ export default function ConnexionPage() {
                 type="password"
                 placeholder="••••••••"
                 value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                onChange={(e) => {
+                  setErreur("");
+                  setForm({ ...form, password: e.target.value });
+                }}
                 required
                 style={{
                   backgroundColor: "var(--bg-secondary)",

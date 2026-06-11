@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FootballMatch } from "@/types";
 import { useAuthStore } from "@/store/authStore";
-import api from "@/lib/axios";
+import { useCartStore } from "@/store/cartStore";
 
 const ZONES = [
   { key: "Nord", label: "Tribune Nord" },
@@ -24,10 +24,10 @@ interface Props {
 export default function ReservationWidget({ match, zoneInitiale = "Nord", onZoneChange }: Props) {
   const router = useRouter();
   const { user } = useAuthStore();
+  const { ajouterAuPanier } = useCartStore();
   const [zone, setZone] = useState<ZoneKey>(zoneInitiale);
   const [quantite, setQuantite] = useState(1);
-  const [chargement, setChargement] = useState(false);
-  const [erreur, setErreur] = useState("");
+  const [succes, setSucces] = useState(false);
 
   useEffect(() => {
     setZone(zoneInitiale);
@@ -41,25 +41,23 @@ export default function ReservationWidget({ match, zoneInitiale = "Nord", onZone
   const zoneData = match.disponibilites[zone.toLowerCase() as keyof typeof match.disponibilites];
   const total = zoneData.prix * quantite;
 
-  const handleReserver = async () => {
+  const handleAjouterAuPanier = () => {
     if (!user) {
       router.push("/connexion");
       return;
     }
-    setErreur("");
-    setChargement(true);
-    try {
-      await api.post("/tickets", {
-        football_match_id: match.id,
-        zone,
-        quantite,
-      });
-      router.push("/compte/tickets");
-    } catch (err: any) {
-      setErreur(err.response?.data?.message ?? "Une erreur est survenue.");
-    } finally {
-      setChargement(false);
-    }
+
+    ajouterAuPanier({
+      match,
+      zone,
+      zoneLabel: ZONES.find((z) => z.key === zone)?.label ?? zone,
+      quantite,
+      prixUnite: zoneData.prix,
+      totalPrix: total,
+    });
+
+    setSucces(true);
+    setTimeout(() => setSucces(false), 2000);
   };
 
   return (
@@ -135,19 +133,16 @@ export default function ReservationWidget({ match, zoneInitiale = "Nord", onZone
         </div>
       </div>
 
-      {erreur && (
-        <div style={{ color: "var(--accent)" }} className="text-xs mb-4 text-center">
-          {erreur}
-        </div>
-      )}
-
       <button
-        onClick={handleReserver}
-        disabled={chargement || zoneData.disponibles === 0}
-        style={{ backgroundColor: "var(--accent)" }}
-        className="w-full py-3 text-white text-xs tracking-widest font-semibold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+        onClick={handleAjouterAuPanier}
+        disabled={zoneData.disponibles === 0}
+        style={{
+          backgroundColor: succes ? "#0f2a1a" : "var(--accent)",
+          border: succes ? "0.5px solid #4ade80" : "none",
+        }}
+        className="w-full py-3 text-white text-xs tracking-widest font-semibold rounded-lg hover:opacity-90 transition-all disabled:opacity-50"
       >
-        {chargement ? "RÉSERVATION..." : "AJOUTER AU PANIER"}
+        {succes ? "AJOUTÉ AU PANIER ✓" : "AJOUTER AU PANIER"}
       </button>
 
       <p style={{ color: "var(--text-muted)" }} className="text-[10px] text-center mt-3">

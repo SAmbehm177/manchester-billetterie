@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import api from "@/lib/axios";
+import { useAuthStore } from "@/store/authStore";
 
 export default function InscriptionPage() {
   const router = useRouter();
@@ -17,15 +18,22 @@ export default function InscriptionPage() {
   });
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(false);
+  const { setAuth } = useAuthStore();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErreur("");
     setChargement(true);
 
     try {
       await api.post("/auth/register", form);
-      router.push("/connexion");
+      
+      // Connexion automatique après inscription
+      const { data } = await api.post("/auth/login", {
+        email: form.email,
+        password: form.password,
+      });
+      setAuth(data.user, data.token);
+      router.push("/");
     } catch (err: any) {
       const errors = err.response?.data?.errors;
       if (errors) {
@@ -96,7 +104,10 @@ export default function InscriptionPage() {
                   type={type}
                   placeholder={placeholder}
                   value={form[key as keyof typeof form]}
-                  onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                  onChange={(e) => {
+                    setErreur("");
+                    setForm({ ...form, [key]: e.target.value });
+                  }}
                   required
                   style={{
                     backgroundColor: "var(--bg-secondary)",

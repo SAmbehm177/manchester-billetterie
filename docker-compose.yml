@@ -1,0 +1,63 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: manchester_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: manchester_billetterie
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_USER: manchester
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - manchester_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: manchester_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: true
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: manchester_billetterie
+      DB_USERNAME: manchester
+      DB_PASSWORD: secret
+      SANCTUM_STATEFUL_DOMAINS: localhost:3000
+      FRONTEND_URL: http://localhost:3000
+    depends_on:
+      - mysql
+    networks:
+      - manchester_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: manchester_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      API_URL: http://backend:8000/api
+    depends_on:
+      - backend
+    networks:
+      - manchester_network
+
+volumes:
+  mysql_data:
+
+networks:
+  manchester_network:
+    driver: bridge

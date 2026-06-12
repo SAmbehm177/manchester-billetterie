@@ -2,8 +2,6 @@
 
 Plateforme de billetterie officielle pour les matchs de Manchester United et Manchester City en Premier League.
 
-Projet full-stack développé dans le cadre du cursus L3 Informatique et Génie Logiciel (UTA, Côte d'Ivoire).
-
 ---
 
 ## Stack technique
@@ -150,10 +148,6 @@ docs: mise à jour du README
 
 ## Auteur
 
-Développé par Ambehm — Etudiant L3 IGL, UTA Côte d'Ivoire
+Développé par Ambehm Kouassi salomon — Etudiant L3 IGL, UTA Côte d'Ivoire
 
----
 
-## Licence
-
-MIT

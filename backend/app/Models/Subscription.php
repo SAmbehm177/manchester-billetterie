@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
 class Subscription extends Model
@@ -33,12 +34,17 @@ class Subscription extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
     public static function prixParCategorie(string $categorie): int
     {
         return match ($categorie) {
-            'standard' => 40,
-            'premium'  => 75,
-            'elite'    => 150,
+            'standard' => 40000,
+            'premium'  => 75000,
+            'elite'    => 150000,
             default    => throw new \InvalidArgumentException("Catégorie invalide : {$categorie}"),
         };
     }

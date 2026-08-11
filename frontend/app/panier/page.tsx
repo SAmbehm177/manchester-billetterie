@@ -90,7 +90,7 @@ export default function PanierPage() {
                     style={{ backgroundColor: "var(--bg-secondary)", border: "0.5px solid var(--border)" }}
                     className="w-12 h-12 rounded-lg flex items-center justify-center text-white font-black text-xs flex-shrink-0"
                   >
-                    {item.match.equipe_domicile === "Manchester United" ? "MU" : "MC"}
+                    {item.match.equipe_domicile === "manchester_united" ? "MU" : "MC"}
                   </div>
 
                   <div className="flex-1">

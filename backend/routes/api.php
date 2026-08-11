@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AdminMatchController;
 use App\Http\Controllers\Api\AdminReservationsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MatchController;
+use App\Http\Controllers\Api\SubscriptionPaymentController;
 use App\Http\Controllers\Api\TicketController;
 use App\Http\Middleware\IsAdmin;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('tickets', TicketController::class)
         ->only(['index', 'store', 'show', 'destroy']);
+
+    Route::get('subscriptions', [SubscriptionPaymentController::class, 'index']);
+    Route::post('subscriptions/checkout', [SubscriptionPaymentController::class, 'checkout']);
 });
 
 /*

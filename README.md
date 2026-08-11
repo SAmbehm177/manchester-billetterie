@@ -127,8 +127,8 @@ Les services seront disponibles sur :
 - Espace admin : création et gestion des matchs, suivi des ventes
 - Page réservations admin avec toutes les transactions
 
-> **Note** : La page Abonnements est actuellement une page de présentation statique.
-> La souscription aux abonnements et la gestion des paiements ne sont pas encore implémentées.
+> **Note** : La page Abonnements dispose désormais d’un flux de paiement de démonstration avec des montants affichés en livre sterling.
+> Le checkout simule un paiement sécurisé et active immédiatement l’abonnement associé.
 
 ---
 

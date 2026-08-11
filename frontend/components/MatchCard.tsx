@@ -35,7 +35,7 @@ export default function MatchCard({ match }: Props) {
     .slice(0, 3);
 
   const domicileInitiales =
-    match.equipe_domicile === "Manchester United" ? "MU" : "MC";
+    match.equipe_domicile === "manchester_united" ? "MU" : "MC";
 
   return (
     <div

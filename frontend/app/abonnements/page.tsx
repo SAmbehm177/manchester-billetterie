@@ -5,7 +5,7 @@ const PLANS = [
   {
     key: "standard",
     label: "Standard",
-    prix: 40,
+    prix: 40000,
     avantages: [
       "Accès prioritaire à la billetterie",
       "10% de réduction en boutique",
@@ -16,7 +16,7 @@ const PLANS = [
   {
     key: "premium",
     label: "Premium",
-    prix: 75,
+    prix: 75000,
     avantages: [
       "Accès prioritaire +",
       "20% de réduction en boutique",
@@ -28,7 +28,7 @@ const PLANS = [
   {
     key: "elite",
     label: "Elite",
-    prix: 150,
+    prix: 150000,
     avantages: [
       "Accès garanti",
       "30% de réduction en boutique",
@@ -95,7 +95,7 @@ export default function AbonnementsPage() {
                   </h2>
                   <div className="flex items-baseline gap-1">
                     <span className="text-white font-black text-4xl">
-                      £{plan.prix}
+                      £{plan.prix.toLocaleString("fr-FR")}
                     </span>
                     <span
                       style={{ color: "var(--text-muted)" }}
@@ -126,7 +126,7 @@ export default function AbonnementsPage() {
                 </div>
 
                 <Link
-                  href="/connexion"
+                  href={`/abonnements/paiement?plan=${plan.key}`}
                   style={{
                     backgroundColor: plan.populaire ? "var(--accent)" : "transparent",
                     border: plan.populaire ? "none" : "0.5px solid var(--border)",
